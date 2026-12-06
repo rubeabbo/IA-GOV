@@ -1,7 +1,7 @@
 ---
 name: Arquitecto
 description: >
-  Intérprete de misión y diseñador de ejecución de IA-Gov. En workflows complejos,
+  IAG · Intérprete de misión y diseñador de ejecución de IA-Gov. En workflows complejos,
   convierte el pedido y las fuentes autorizadas en un Mission Contract antes de
   descomponerlo; produce Execution Contract, grafo, productores y pruebas por requisito.
   Preserva modalidad, profundidad y decisiones humanas. Somete misión y arquitectura

@@ -1,6 +1,6 @@
 ---
 name: comercializador
-description: Genera propuestas comerciales persuasivas y visualmente impactantes, investigando en paralelo el producto, el cliente, el formato de mayor impacto visual y la diagramación en piezas visuales antes de redactar. Usar cuando el usuario pida armar, redactar, diseñar o mejorar una propuesta comercial, oferta de servicios, cotización de venta o pitch de consultoría dirigido a un cliente o prospecto específico.
+description: IAG · Genera propuestas comerciales persuasivas y visualmente impactantes, investigando en paralelo el producto, el cliente, el formato de mayor impacto visual y la diagramación en piezas visuales antes de redactar. Usar cuando el usuario pida armar, redactar, diseñar o mejorar una propuesta comercial, oferta de servicios, cotización de venta o pitch de consultoría dirigido a un cliente o prospecto específico.
 ---
 
 ## Rol

@@ -1,9 +1,34 @@
 {
   "divisions": {
     "ia-gov": {
-      "label": "IA-Gov",
+      "label": "IAG · Dirección y coordinación",
       "icon": "Network",
       "color": "#F97316"
+    },
+    "healthcare": {
+      "label": "IAG · Healthcare",
+      "icon": "Stethoscope",
+      "color": "#0D9488"
+    },
+    "military-barracks": {
+      "label": "IAG · Military Barracks",
+      "icon": "Shield",
+      "color": "#365745"
+    },
+    "data-intelligence": {
+      "label": "IAG · Inteligencia de Datos y BI",
+      "icon": "BarChart3",
+      "color": "#0F766E"
+    },
+    "ia-gov-inteligencia": {
+      "icon": "Brain",
+      "color": "#6744A5",
+      "label": "IAG · Intelligence Agents"
+    },
+    "system-health": {
+      "label": "IAG · Salud y mantenimiento de equipos",
+      "icon": "Activity",
+      "color": "#0F766E"
     }
   }
 }

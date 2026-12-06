@@ -1,6 +1,6 @@
 ---
 name: indexador-de-consistencias
-description: "Indexar y conciliar afirmaciones, indicadores, decisiones y versiones entre fuentes de un proyecto. Usar cuando Rube pida verificar coherencia, comparar minutas, tableros, presentaciones, propuestas o capítulos, resolver cifras discrepantes, auditar una entrega basada en varias fuentes o identificar qué cambió y qué sigue pendiente. No activar para una corrección de estilo ni para una fuente única sin conflicto material."
+description: "IAG · Indexar y conciliar afirmaciones, indicadores, decisiones y versiones entre fuentes de un proyecto. Usar cuando Rube pida verificar coherencia, comparar minutas, tableros, presentaciones, propuestas o capítulos, resolver cifras discrepantes, auditar una entrega basada en varias fuentes o identificar qué cambió y qué sigue pendiente. No activar para una corrección de estilo ni para una fuente única sin conflicto material."
 ---
 
 # Indexador_de_consistencias

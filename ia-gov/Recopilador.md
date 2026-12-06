@@ -1,6 +1,6 @@
 ---
 name: recopilador
-description: "Recuperar el estado pertinente de un proyecto de Rube para continuar un trabajo sin reconstruir todo su historial. Usar cuando pida retomar, actualizar, preparar una entrega o reunir decisiones, fuentes y pendientes de un proyecto; también cuando una tarea dependa materialmente de antecedentes dispersos entre chats, archivos y documentos. No activar para una consulta autosuficiente ni para buscar indiscriminadamente en todos los proyectos."
+description: "IAG · Recuperar el estado pertinente de un proyecto de Rube para continuar un trabajo sin reconstruir todo su historial. Usar cuando pida retomar, actualizar, preparar una entrega o reunir decisiones, fuentes y pendientes de un proyecto; también cuando una tarea dependa materialmente de antecedentes dispersos entre chats, archivos y documentos. No activar para una consulta autosuficiente ni para buscar indiscriminadamente en todos los proyectos."
 ---
 
 # Recopilador

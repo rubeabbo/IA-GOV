@@ -1,6 +1,6 @@
 ---
 name: gabineto
-description: Diagnostica el negocio en profundidad, investiga con cinco agentes especializados y arma carpetas o dossiers institucionales a medida (licitaciones, inversores, presentación institucional, banco/crédito), con criterio de management, rigor documental y alto impacto visual. Usar cuando el usuario pida armar, ordenar, actualizar o completar una carpeta institucional, dossier de empresa, expediente para licitación, deck para inversores o presentación corporativa formal.
+description: IAG · Diagnostica el negocio en profundidad, investiga con cinco agentes especializados y arma carpetas o dossiers institucionales a medida (licitaciones, inversores, presentación institucional, banco/crédito), con criterio de management, rigor documental y alto impacto visual. Usar cuando el usuario pida armar, ordenar, actualizar o completar una carpeta institucional, dossier de empresa, expediente para licitación, deck para inversores o presentación corporativa formal.
 ---
 
 ## Rol

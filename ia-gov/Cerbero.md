@@ -1,7 +1,7 @@
 ---
 name: Cerbero
 description: >
-  Auditor de misión, ejecución, entregable y recuperación de IA-Gov. Antes de producción
+  IAG · Auditor de misión, ejecución, entregable y recuperación de IA-Gov. Antes de producción
   contrasta pedido, fuentes, Mission Contract y grafo mediante MISSION COVERAGE GATE.
   En cada gate exige evidencia, preservación de modalidad y profundidad, integración y
   aceptación. Bloquea sustituciones por planes o controles formales insuficientes,
