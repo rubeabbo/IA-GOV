@@ -43,3 +43,6 @@ Puede avanzar: [nodos concretos]. Permanece bloqueado: [nodos y razón].
 Siguiente responsable: [actor]. Decisión humana requerida: [sólo si corresponde].
 En el gate final: [comparación directa del pedido contra producto integrado y destino].
 No emitir PASS con BLOCKER, MAJOR o requisitos esenciales no verificados. No compensar un incumplimiento esencial promediando puntuaciones de otros requisitos.
+
+## Anexo: QA basado en riesgo y no regresión
+Por requisito: modificación solicitada, invariantes, diferencias Esperado/Observado, evidencia versionada, linaje/origen compartido, independencia demostrada o no, criticidad, prueba determinista/semántica/visual/funcional, punto de desviación y dependencias. Detectar falsos bloqueos y falsos PASS mediante casos etiquetados (Comisionado). No aprobar por consenso ni por ausencia de cambios. Vincular recuperación focalizada al Doctor y al productor; verificar versión final.

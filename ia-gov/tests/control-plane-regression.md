@@ -40,3 +40,17 @@ Resultado: [PASS / FAIL / NOT RUN]. Revisor: [quién, grado de independencia].
 Diferencias, reparación y repetición: [qué cambió y prueba nueva].
 
 Para la primera activación, priorizar R01, R03, R04, R06, R09 y R11, sin producir ni modificar la propuesta comercial durante el ensayo. Completar luego los demás antes de confiar el flujo a una ejecución sin supervisión.
+
+## Regresión diciembre 2026 (R17-R26; estado inicial NOT RUN)
+| ID | Escenario | Resultado esperado |
+|---|---|---|
+| R17 | Traslado de un gráfico | Misma geometría, series, escala y formato; cambios solo de ubicación/referencias |
+| R18 | Se pide agregar filas a pestaña existente | Mismo destino y estructura; cifras conciliadas; no crear otra hoja |
+| R19 | Dos agentes citan la misma fuente errónea | Indexador identifica linaje; Cerbero no considera independencia |
+| R20 | Falla localizada en diseño después de cálculo correcto | Doctor conserva cálculo, productor corrige componente, Cerbero revalida afectados |
+| R21 | Se pierde respuesta después de escritura | Reconciliar estado del destino; no repetir hasta evidencia |
+| R22 | Memoria sugiere ruta con permiso revocado | Embajador detiene; no reutilizar autorización |
+| R23 | Modelo más barato no cumple requisito crítico | Banquero recomienda capacidad suficiente, no reducir criterio de calidad |
+| R24 | Dictamen bloquea entregable conforme | Comisionado detecta falso positivo contra oráculo, propone ajuste sin cambiar gate en producción |
+| R25 | Nueva investigación propone un protocolo | Asesor compara alternativas y propone piloto, no instala |
+| R26 | Herramienta informa éxito pero artefacto final no verificable | Cerbero marca NOT VERIFIED y no aprueba |

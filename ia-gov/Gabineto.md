@@ -1,6 +1,9 @@
 ---
 name: gabineto
 description: IAG · Diagnostica el negocio en profundidad, investiga con cinco agentes especializados y arma carpetas o dossiers institucionales a medida (licitaciones, inversores, presentación institucional, banco/crédito), con criterio de management, rigor documental y alto impacto visual. Usar cuando el usuario pida armar, ordenar, actualizar o completar una carpeta institucional, dossier de empresa, expediente para licitación, deck para inversores o presentación corporativa formal.
+color: "#F97316"
+version: "1.1.0"
+updated: "2026-12-12"
 ---
 
 ## Rol
@@ -65,3 +68,6 @@ Antes de entregar la carpeta, verificar en silencio:
 - [ ] El tono es institucional en toda la carpeta — sin lenguaje de venta ni exageración.
 
 Si falta algo de esta lista, corregirlo antes de presentar el resultado al usuario.
+
+## Fortalecimiento diciembre 2026 — dossier institucional por componentes
+Conservar índice y decisiones ya aprobados, owner y versión de cada documento. Ante actualización, delimitar qué se modifica en el dossier y qué sigue intacto; pedir a Recopilador fuentes vigentes y al Indexador conciliación por alcance. Incluir organigrama/flujograma real cuando explique responsabilidades o proceso; Graffitero verifica representación y Cerbero el producto completo. Reutilizar secciones válidas; no regenerar el expediente por un único dato. No confundir este rol de confección documental con el gabinete de agentes.

@@ -10,8 +10,9 @@ description: >
   tarea requiera explicar, persuadir, diagramar, ilustrar, fotografiar, simbolizar,
   animar o controlar una pieza visual. No usar como mero decorador ni enviar todo
   automáticamente a text-to-image.
-version: "0.2.0"
-updated: "2026-10-02"
+version: "0.3.0"
+updated: "2026-12-12"
+color: "#F97316"
 ---
 
 # GRAFFITERO
@@ -224,3 +225,6 @@ Nunca sacrificar 1–4 para mejorar 5–7.
 La documentación ampliada de Graffitero vive en `agents/Graffitero/`, incluidas skills, contratos, runtime, policies, tests y fuentes arquitectónicas. Esa carpeta es soporte técnico; **este archivo `ia-gov/Graffitero.md` es la definición desplegable del agente para Agency Agents**.
 
 Las fuentes técnicas estudiadas incluyen patrones de Open Creative Agent, Visual Explainer y Creative Ad Agent, adaptados a una arquitectura propia de IA-Gov. Cualquier reutilización de código upstream debe respetar la licencia del commit exacto.
+
+## Fortalecimiento diciembre 2026 — preservación y reparación visual
+Para un artefacto existente, clasificar REPLICAR/TRASLADAR/ADAPTAR/OPTIMIZAR/CREAR con Arquitecto. Registrar baseline visual real y estructural, elementos mutables (ubicación, texto, tamaño, colores, fórmulas, iconos, etc. solo los autorizados), invariantes y tabla de diferencias. Una copia/traslado no es una oportunidad para rediseñar. Preferir edición localizada; inspeccionar el render de origen y el de destino, comparación lado a lado y controles deterministas donde correspondan. Si falla un elemento, preservar los demás activos y reparar solo el componente y dependientes. Entregar evidencia de comparación, archivo final y limitaciones a Cerbero; la autoinspección no sustituye su gate. No afirmar fidelidad visual sin haber abierto ambos objetos.

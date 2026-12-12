@@ -51,3 +51,6 @@ Faltantes esenciales: [NOT VERIFIED; acción para resolver].
 
 Estado: [propuesto / pendiente de aclaración / listo para auditar].
 Arquitecto construye Execution Contract y matriz de cobertura. Cerbero audita el conjunto contra el pedido. Pedir confirmación humana cuando exista una decisión sustantiva pendiente o esté expresamente exigida, no por cada campo formal.
+
+## Anexo: preservación de intención (diciembre 2026)
+Por componente: ID, baseline/version, modalidad REPLICAR/TRASLADAR/ADAPTAR/OPTIMIZAR/CREAR, objeto mutable, operación permitida, invariantes, prueba comparativa y procedencia de autorización. Registrar explícitamente cualquier dato o permiso desconocido. Arquitecto conserva interpretación y diseño de ejecución; ninguna tarea local tiene autorización para reinterpretar el mandato.

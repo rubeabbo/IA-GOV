@@ -4,7 +4,7 @@ El prefijo de división indica que IA-Gov organiza ese equipo. El inicio de la d
 
 | División | Perfiles propios | Perfiles de terceros |
 |---|---:|---:|
-| IAG · Dirección y coordinación | 7 | 0 |
+| IAG · Dirección y coordinación | 10 | 0 |
 | IAG · Healthcare | 0 | 3 |
 | IAG · Military Barracks | 4 | 0 |
 | IAG · Inteligencia de Datos y BI | 1 | 2 |
@@ -19,4 +19,13 @@ El prefijo de división indica que IA-Gov organiza ese equipo. El inicio de la d
 
 ## Procedencia
 
-Los tres perfiles de [Healthcare](https://github.com/msitarzewski/agency-agents/tree/main/healthcare) proceden de Agency Agents. VoltAgent Data Analyst procede de [VoltAgent](https://github.com/VoltAgent/awesome-claude-code-subagents). Dashboard Engineer es una adaptación comunitaria basada en ese trabajo. Los otros 23 perfiles de estas seis divisiones pertenecen al catálogo propio IAG. Las descripciones se editaron para facilitar la selección. El resto del catálogo queda fuera de esta clasificación.
+Los tres perfiles de [Healthcare](https://github.com/msitarzewski/agency-agents/tree/main/healthcare) proceden de Agency Agents. VoltAgent Data Analyst procede de [VoltAgent](https://github.com/VoltAgent/awesome-claude-code-subagents). Dashboard Engineer es una adaptación comunitaria basada en ese trabajo. Los otros 26 perfiles de estas seis divisiones pertenecen al catálogo propio IAG. Las descripciones se editaron para facilitar la selección. El resto del catálogo queda fuera de esta clasificación.
+
+## Evolución 12/12/2026
+
+- [Arquitecto](../../ia-gov/Arquitecto.md) integra interpretación del mandato y diseño del plan; no se crea un intérprete separado.
+- [Doctor de Ejecución](../../ia-gov-inteligencia/doctor-de-ejecucion.md) integra continuidad y reparación localizada.
+- Nuevos perfiles propios de Dirección: [Comisionado](../../ia-gov/Comisionado.md), [Banquero](../../ia-gov/Banquero.md) y [Asesor](../../ia-gov/Asesor.md).
+- [Arquitectura, flujos, casos de uso y límites](../../ia-gov/ARQUITECTURA-DICIEMBRE-2026.md).
+
+Se conservan IDs, divisiones y perfiles externos. Definiciones publicadas no implican ejecución comprobada.

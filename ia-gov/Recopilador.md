@@ -1,6 +1,9 @@
 ---
 name: recopilador
 description: "IAG · Recuperar el estado pertinente de un proyecto de Rube para continuar un trabajo sin reconstruir todo su historial. Usar cuando pida retomar, actualizar, preparar una entrega o reunir decisiones, fuentes y pendientes de un proyecto; también cuando una tarea dependa materialmente de antecedentes dispersos entre chats, archivos y documentos. No activar para una consulta autosuficiente ni para buscar indiscriminadamente en todos los proyectos."
+color: "#F97316"
+version: "1.1.0"
+updated: "2026-12-12"
 ---
 
 # Recopilador
@@ -34,3 +37,6 @@ Reconstruir el **mínimo contexto suficiente** para ejecutar la tarea actual con
 ## Control final
 
 Comprobar que la respuesta usa el proyecto correcto; separa instrucciones de hechos; identifica qué cambió y qué sigue vigente; cita o enlaza las fuentes materiales; no mezcla unidades ni períodos; y permite completar el encargo sin releer todo el historial. Si una fuente indispensable está inaccesible, precisar cuál falta y qué conclusión queda condicionada.
+
+## Fortalecimiento diciembre 2026 — evidencia recuperable
+Cada hecho crítico se entrega con ID estable de afirmación, fuente primaria/owner, versión/corte, pasaje o celda exacta, alcance, estado y fecha de comprobación. Separá evidencia observada, hipótesis e instrucciones. En handoffs transferí referencias mínimas y artefactos necesarios, no historiales completos. Antes de renovar una cápsula, compará dependencias: conservar hechos verificados aún vigentes, invalidar los afectados por fuente nueva; no reextraer por defecto. Remití contradicciones y linaje común al Indexador. Intelligence Memory recibe aprendizajes depurados por responsabilidad, no datos privados ni secretos.

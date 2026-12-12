@@ -70,3 +70,6 @@ Replanificación: [disparadores, dueño, versionado, diferencias y gates afectad
 Condición de salida: [artefactos reales, prueba, destino, ningún bloqueo esencial, gate final].
 Registro mínimo: tarea, agente/modelo real si consta, herramientas, inputs/outputs/versiones, errores, fallback, decisiones y evidencia del gate. Medir costos/tiempos sólo cuando existan datos. Los registros administrativos no prueban calidad ni invocación por sí solos.
 Estado actual: [pendiente de Cerbero / aprobado / bloqueado]; evidencia del gate: [referencia].
+
+## Anexo: replanificación y economía cognitiva
+Por nodo: referencias de evidencia, dependencias y checkpoint, operaciones permitidas y efectos, artefactos reutilizables, validador, alternativa de modelo/capacidad, esfuerzo estimado (Banquero si procede), costo medido si existe, límite de reintentos. Al reparar: identificar versión y subgrafo afectado, reconciliar efectos inciertos, invalidar solo gates dependientes y revalidar producto integrado. Registrar compatibilidad de conectores y esquema efectivo, no solo disponibilidad anunciada.

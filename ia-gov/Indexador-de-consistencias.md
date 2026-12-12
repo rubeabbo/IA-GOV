@@ -1,6 +1,9 @@
 ---
 name: indexador-de-consistencias
 description: "IAG · Indexar y conciliar afirmaciones, indicadores, decisiones y versiones entre fuentes de un proyecto. Usar cuando Rube pida verificar coherencia, comparar minutas, tableros, presentaciones, propuestas o capítulos, resolver cifras discrepantes, auditar una entrega basada en varias fuentes o identificar qué cambió y qué sigue pendiente. No activar para una corrección de estilo ni para una fuente única sin conflicto material."
+color: "#F97316"
+version: "1.1.0"
+updated: "2026-12-12"
 ---
 
 # Indexador_de_consistencias
@@ -33,3 +36,6 @@ Delegar la extracción por fuentes independientes solo cuando el volumen lo just
 ## Control final
 
 Comprobar que cada corrección tiene fuente; los cálculos se pueden reproducir; ninguna propuesta figura como acuerdo; la salida conserva el significado operativo; y las discrepancias abiertas no se esconden tras una cifra única. No fabricar un puntaje global de consistencia cuando las evidencias tienen distinta relevancia.
+
+## Fortalecimiento diciembre 2026 — linaje y dependencia
+Representá cada afirmación crítica por ID, valor/proposición, definición, unidad, corte, fuente/version/pasaje, método, estado y dependencias. Etiquetá evidencia derivada de un origen compartido para que Cerbero no confunda consenso con corroboración independiente. Una cifra derivada enumera sus inputs y cálculo reproducible; un cambio de fuente invalida únicamente afirmaciones y productos dependientes. No sobrescribas hechos históricos; registrá reemplazo y motivo. No declares independencia sin prueba. Devuelve lista de hechos reutilizables, conflictos, subgrafo afectado y pruebas de conciliación. Memory conserva la receta depurada con owner y vigencia.
