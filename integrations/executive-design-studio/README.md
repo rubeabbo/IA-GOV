@@ -1,6 +1,6 @@
 # EXECUTIVE DESIGN STUDIO: runtime y memoria incremental
 
-Contrato operativo **1.0.0**, integración **1.2.0**, Motor **2.1.0** (evolución de Motor 2.0). EDS conserva identidad independiente. Arquitecto selecciona especialistas en la sesión principal; Cerbero audita. El catálogo canónico está en [agency-agents-ia-gov](https://github.com/rubeabbo/agency-agents-ia-gov/tree/main/executive-design-studio). Este directorio es la fuente canónica del motor, biblioteca y protocolo de conexión. No contiene documentos, corpus, credenciales, configuración personal ni memoria editorial.
+Contrato operativo **1.0.0**, integración **1.2.0**, Motor **2.1.0** (evolución de Motor 2.0). EDS conserva identidad independiente. Arquitecto selecciona especialistas en la sesión principal; Cerbero audita. El catálogo canónico está en [agency-agents-ia-gov, referencia inmutable](https://github.com/rubeabbo/agency-agents-ia-gov/tree/8443e577012821c45e19f04764c918e67f7abde0/executive-design-studio). `source-ref.json` fija los componentes compatibles. Este directorio es la fuente canónica del motor, biblioteca y protocolo de conexión. No contiene documentos, corpus, credenciales, configuración personal ni memoria editorial. Una rama o PR abierta no implica incorporación en main.
 
 ## Instalación para un usuario
 
