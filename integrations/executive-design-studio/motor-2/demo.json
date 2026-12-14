@@ -1,0 +1,18 @@
+{
+  "purpose": "decide release readiness",
+  "audience": "operations leadership",
+  "slides": [
+    {
+      "title": "What evidence supports the release decision?",
+      "section": "Synthetic demonstration",
+      "relation": "convergence",
+      "items": [
+        ["Functional checks", "The acceptance examples complete successfully."],
+        ["Operational checks", "The runbook has a reversible recovery path."],
+        ["Data checks", "The measurement cut and units are explicit."]
+      ],
+      "decision": "Decide whether to release",
+      "source": "Synthetic example; no real project or client data."
+    }
+  ]
+}
