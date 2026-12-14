@@ -178,6 +178,7 @@ class Memory:
           CREATE TABLE IF NOT EXISTS usage(id TEXT PRIMARY KEY, payload TEXT);
           CREATE TABLE IF NOT EXISTS sync_receipts(id TEXT PRIMARY KEY, payload TEXT);
           CREATE TABLE IF NOT EXISTS analyses(resource_id TEXT, version INTEGER, data TEXT, PRIMARY KEY(resource_id,version));
+          CREATE TABLE IF NOT EXISTS catalog_map(resource_id TEXT PRIMARY KEY, catalog_id TEXT);
           PRAGMA user_version=1;
         ''')
 
@@ -219,9 +220,11 @@ class Memory:
             self.db.execute('INSERT OR REPLACE INTO sync_receipts VALUES(?,?)', (p['id'], j(p['snapshot'])))
         elif kind == 'analysis':
             self.db.execute('INSERT OR REPLACE INTO analyses VALUES(?,?,?)', (p['resource_id'],p['version'],j(p)))
+        elif kind == 'catalog_map':
+            self.db.execute('INSERT OR REPLACE INTO catalog_map VALUES(?,?)',(p['resource_id'],p['catalog_id']))
 
     def ingest(self, path, *, source=None, scope='project', client='', project='', status=None,
-               purpose='', audience='', provenance='authorized local path', synthetic=False, persistent=True):
+               purpose='', audience='', provenance='authorized local path', synthetic=False, persistent=True, origin='local'):
         validate_scope(scope, client, project)
         if status is not None and status not in STATES:
             raise ValueError('Unknown state')
@@ -233,7 +236,7 @@ class Memory:
             previous = self.db.execute('SELECT hash FROM versions WHERE resource_id=? AND version=?', (alias['id'], alias['current_version'])).fetchone()
             if previous and previous['hash'] == content_hash:
                 if persistent and status is not None and status != alias['status']:
-                    self.set_status(alias['id'], status, reason='ingest state changed; content unchanged')
+                    self.set_status(alias['id'], status, reason='ingest state changed; content unchanged',origin=origin)
                 return {'id': alias['id'], 'version': alias['current_version'], 'changed': False, 'state_only': status is not None and status != alias['status']}
         existing = self.db.execute('''SELECT r.* FROM resources r JOIN versions v ON v.resource_id=r.id
            AND v.version=r.current_version WHERE v.hash=? AND r.scope=? AND r.client=? AND r.project=? AND r.synthetic=?''',
@@ -258,6 +261,9 @@ class Memory:
             self._event('ingest', p)
             self._event('alias', {'source': source_key, 'id': resource_id})
             self._event('version', dict(id=resource_id, version=version, hash=content_hash, at=now()))
+        if not synthetic:
+            self.queue({'id':resource_id,'kind':'resource_metadata','format':path.suffix.lower().lstrip('.'),
+                        'state':effective_status,'version':version,'fingerprint':content_hash,'scope':scope})
         return {'id': resource_id, 'version': version, 'changed': not duplicate, 'duplicate': duplicate, 'status': effective_status,
                 'pages': len(extracted.get('pages', []))}
 
@@ -304,13 +310,13 @@ class Memory:
         return {'render_reviewed':True,'reviewer':reviewer,'render_evidence':evidence,
                 'findings':findings,'object_hash':desc['versions'][-1]['hash']}
 
-    def set_status(self, resource_id, status, *, reason, page=None):
+    def set_status(self, resource_id, status, *, reason, page=None, origin='local'):
         if status not in STATES or not reason:
             raise ValueError('State and reason required')
         self.get_resource(resource_id)
         with self.db:
             if page is None:
-                self._event('status', dict(id=resource_id, status=status, reason=reason))
+                self._event('status', dict(id=resource_id, status=status, reason=reason,origin=origin))
             else:
                 ids = self.db.execute('SELECT id,data FROM patterns WHERE resource_id=? AND page=?', (resource_id, page))
                 for row in list(ids):
@@ -318,6 +324,23 @@ class Memory:
                                                or not json.loads(row['data']).get('quality',{}).get('render_reviewed')):
                         raise ValueError('Page approval requires a reviewed, eligible source')
                     self._event('pattern_status', dict(id=row['id'], status=status, reason=reason))
+        resource=self.get_resource(resource_id)
+        if page is None and not resource['synthetic'] and resource_id.startswith('R-'):
+            version=self.db.execute('SELECT hash FROM versions WHERE resource_id=? AND version=?',
+                                    (resource_id,resource['current_version'])).fetchone()
+            blob=self.db.execute('SELECT extraction FROM blobs WHERE hash=?',(version['hash'],)).fetchone()
+            fmt=json.loads(blob['extraction']).get('format')
+            self.queue({'id':resource_id,'kind':'resource_metadata','state':status,
+                        'version':resource['current_version'],'fingerprint':version['hash'],'scope':resource['scope'],
+                        'format':fmt,'decision_code':'state-updated' if origin=='local' else 'reference-added'},
+                       token=self.db.execute('SELECT max(seq) FROM events').fetchone()[0])
+
+    def bind_catalog(self, resource_id, catalog_id):
+        self.get_resource(resource_id)
+        existing=self.db.execute('SELECT catalog_id FROM catalog_map WHERE resource_id=?',(resource_id,)).fetchone()
+        if existing and existing['catalog_id']==catalog_id:return
+        with self.db:
+            self._event('catalog_map',{'resource_id':resource_id,'catalog_id':catalog_id})
 
     def add_pattern(self, resource_id, *, page, purpose, audience, relation, observation, interpretation,
                     evidence, apply_when, avoid_when, example, counterexample, confidence='provisional',
@@ -401,11 +424,13 @@ class Memory:
             self._event('usage', p)
         return p['id']
 
-    def queue(self, payload):
+    def queue(self, payload, *, token=None):
         # A strict schema, not a promise that arbitrary text has been anonymized.
         allowed = {'id', 'kind', 'format', 'state', 'version', 'fingerprint', 'scope', 'decision_code'}
         if not set(payload) <= allowed or payload.get('kind') not in {'resource_metadata', 'decision_metadata'}:
             raise ValueError('Only non-sensitive structured metadata may leave the local store')
+        if payload.get('kind')=='resource_metadata' and not {'format','state','version','fingerprint','scope'}<=set(payload):
+            raise ValueError('Resource metadata must include format, state, revision, fingerprint and scope')
         for key, value in payload.items():
             if key not in {'version'} and (not isinstance(value, str) or len(value) > 96 or re.search(r'[\\/@\n\r]|https?:', value)):
                 raise ValueError('Private paths, URLs, free text and identifiers are not sync metadata')
@@ -420,13 +445,13 @@ class Memory:
                 raise ValueError('Free text is not allowed in metadata field '+key)
         if 'fingerprint' in payload and not re.fullmatch(r'[0-9a-f]{64}',payload['fingerprint']):
             raise ValueError('Fingerprint must be SHA-256')
-        identifier = 'Q-'+digest(payload)[:24]
+        identifier = 'Q-'+digest(payload if token is None else [payload,token])[:24]
         with self.db:
             self._event('outbox', {'id': identifier, 'payload': payload})
         return identifier
 
     def pending(self):
-        return [{'id': r['id'], 'payload': json.loads(r['payload'])} for r in self.db.execute('SELECT * FROM outbox WHERE status="pending" ORDER BY id')]
+        return [{'id': r['id'], 'payload': json.loads(r['payload'])} for r in self.db.execute('SELECT * FROM outbox WHERE status="pending" ORDER BY rowid')]
 
     def ack(self, identifier, receipt):
         if not receipt.get('verified_readback') or not receipt.get('destination'):
@@ -455,7 +480,7 @@ class Memory:
                     raise ValueError('Unsupported export schema')
                 for line in f:
                     e = json.loads(line)
-                    if e['kind'] not in {'ingest','alias','version','status','pattern','pattern_status','decision','outbox','ack','usage','sync','analysis'}:
+                    if e['kind'] not in {'ingest','alias','version','status','pattern','pattern_status','decision','outbox','ack','usage','sync','analysis','catalog_map'}:
                         raise ValueError('Unknown event')
                     result.db.execute('INSERT INTO events VALUES(?,?,?,?)', (e['seq'],e['at'],e['kind'],e['payload']))
                     result._apply(e['kind'], json.loads(e['payload']))

@@ -129,7 +129,8 @@ class MemoryBehavior(unittest.TestCase):
     def test_metadata_outbox_cannot_accept_private_text_or_identifiers(self):
         for payload in [dict(id='private-source',kind='decision_metadata'),
                         dict(id='D-'+('a'*20),kind='decision_metadata',version={'patient':'sensitive'}),
-                        dict(id='D-'+('a'*20),kind='decision_metadata',decision_code='Private client name')]:
+                        dict(id='D-'+('a'*20),kind='decision_metadata',decision_code='Private client name'),
+                        dict(id='R-'+('a'*20),kind='resource_metadata')]:
             with self.assertRaises(ValueError):self.mem.queue(payload)
 
     def test_offline_recovery_requires_remote_readback_before_ack(self):
@@ -156,10 +157,13 @@ class MemoryBehavior(unittest.TestCase):
         snapshot={'schema':1,'authenticated_read':True,'files':[{'id':'remote','name':'input.pptx','local_path':str(self.p)}],
                   'catalog':[],'decisions':[]}
         r=apply_snapshot(self.mem,snapshot,client='one',project='trial')['imports'][0]
-        self.mem.set_status(r['id'],'withdrawn',reason='Withdraw')
+        self.mem.set_status(r['id'],'withdrawn',reason='Withdraw',origin='remote')
         snapshot['files'][0]['version']='2'
         apply_snapshot(self.mem,snapshot,client='one',project='trial')
         self.assertEqual('withdrawn',self.mem.get_resource(r['id'])['status'])
+        snapshot['catalog']=[['ID','Resource','Format','State'],[r['id'],'Opaque reference','PPTX','Rechazado']]
+        apply_snapshot(self.mem,snapshot,client='one',project='trial')
+        self.assertEqual('rejected',self.mem.get_resource(r['id'])['status'])
 
     def test_install_is_idempotent_and_restore_protects_later_edits(self):
         home=self.root/'home';(home/'.codex').mkdir(parents=True)
@@ -191,6 +195,48 @@ class MemoryBehavior(unittest.TestCase):
                     status='reference',quality={'render_reviewed':False})
         desc=self.mem.describe(r['id']);self.assertEqual('interpretation',desc['curatorial_analysis']['nature'])
         self.assertEqual('not_interpreted',desc['extraction']['pages'][0]['narrative_function'])
+
+    def test_real_input_queues_only_opaque_metadata_and_catalog_preserves_notes(self):
+        r=self.learn(synthetic=False);pending=self.mem.pending();self.assertEqual(1,len(pending))
+        self.assertNotIn('source',pending[0]['payload']);self.assertNotIn('text',pending[0]['payload'])
+        snapshot={'authenticated_read':True,'catalog':[['ID','Resource','Format','State','Reuse','Used']], 'decisions':[]}
+        plans=plan_writes(self.mem,snapshot);self.assertEqual('Catálogo',plans[0]['sheet'])
+        self.assertEqual(r['id'],plans[0]['values'][0])
+        snapshot['catalog'].append([r['id'],'User original link','PPTX','Por revisar','=FORMULA()','User annotation'])
+        self.mem.set_status(r['id'],'withdrawn',reason='Explicit withdrawal')
+        plan=plan_writes(self.mem,snapshot)[0];self.assertEqual(["Retirado"],plan['values']);self.assertEqual(4,plan['column'])
+        self.assertEqual(2,len(plan['ack_ids']));self.assertEqual('=FORMULA()',snapshot['catalog'][1][4])
+        for queued in self.mem.pending():self.mem.ack(queued['id'],{'destination':'authorized','verified_readback':True})
+        self.mem.set_status(r['id'],'reference',reason='Explicit reinstatement after rejection')
+        self.assertEqual(1,len(self.mem.pending()))
+        snapshot['catalog'][1][3]='Retirado'
+        self.assertEqual(['Por revisar'],plan_writes(self.mem,snapshot)[0]['values'])
+
+    def test_pending_offline_withdrawal_wins_over_stale_remote_and_existing_id_is_kept(self):
+        snapshot={'schema':1,'authenticated_read':True,
+          'files':[{'id':'remote','name':'input.pptx','local_path':str(self.p),'catalog_id':'M-001'}],
+          'catalog':[['ID','Resource','Format','State','Reuse','Used'],
+                     ['M-001','input.pptx','PPTX','Por revisar','=FORMULA()','User note']], 'decisions':[]}
+        rid=apply_snapshot(self.mem,snapshot,client='one',project='trial')['imports'][0]['id']
+        initial=plan_writes(self.mem,snapshot)[0];self.assertTrue(initial['already_present']);self.assertEqual(2,initial['row'])
+        for q in self.mem.pending():self.mem.ack(q['id'],{'destination':'authorized','verified_readback':True})
+        self.mem.set_status(rid,'withdrawn',reason='Explicit offline withdrawal')
+        snapshot['catalog'].append(['M-002','Unrelated change','PDF','Por revisar'])
+        result=apply_snapshot(self.mem,snapshot,client='one',project='trial')
+        self.assertTrue(result['conflicts']);self.assertEqual('withdrawn',self.mem.get_resource(rid)['status'])
+        plan=plan_writes(self.mem,snapshot)[0];self.assertEqual(2,plan['row']);self.assertEqual(4,plan['column'])
+        self.assertEqual(['Retirado'],plan['values']);self.assertNotIn(rid,plan['values'])
+        portable=self.root/'mapping.jsonl';self.mem.export(portable);rebuilt=Memory.rebuild(portable,self.root/'mapping.sqlite3')
+        try:self.assertEqual(['Retirado'],plan_writes(rebuilt,snapshot)[0]['values'])
+        finally:rebuilt.close()
+
+    def test_pdf_state_change_before_first_sync_keeps_pdf_format(self):
+        from PIL import Image
+        p=self.root/'reference.pdf';Image.new('RGB',(200,200),'white').save(p)
+        r=self.mem.ingest(p,scope='project',client='one',project='trial')
+        self.mem.set_status(r['id'],'withdrawn',reason='Withdraw before first sync')
+        snapshot={'authenticated_read':True,'catalog':[['ID','Resource','Format','State','Reuse','Used']], 'decisions':[]}
+        self.assertEqual('PDF',plan_writes(self.mem,snapshot)[0]['values'][2])
 
 
 if __name__=='__main__':unittest.main()
