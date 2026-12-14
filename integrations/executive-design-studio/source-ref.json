@@ -1,9 +1,9 @@
 {
   "contract_version": "1.0.0",
-  "runtime_component_commit": "c41ac77b3bb7f606179fe3b0c12ff5bd1ea56e04",
+  "runtime_component_commit": "26d500a1dd5050d426162bfb9480f81bc1469f5c",
   "catalog": {
     "repository": "rubeabbo/agency-agents-ia-gov",
-    "commit": "8443e577012821c45e19f04764c918e67f7abde0",
+    "commit": "9d26f95e6f0084bbe702adf450cd98fccfc12b6d",
     "path": "executive-design-studio"
   },
   "note": "Pins refer to published branch commits; review and merge remain separate actions."
