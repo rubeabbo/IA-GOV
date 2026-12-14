@@ -1,0 +1,16 @@
+{
+  "contract_version": "1.0.0",
+  "snapshot": {
+    "schema": 1,
+    "authenticated_read": true,
+    "files": [],
+    "catalog": [],
+    "decisions": [],
+    "note": "The coordinator supplies actual authenticated connector evidence; this boolean does not prove a call."
+  },
+  "scopes": ["general", "rube", "client", "project"],
+  "states": ["reference", "approved", "rejected", "withdrawn", "incomplete"],
+  "pattern_required": ["resource_id", "page", "purpose", "audience", "relation", "observation", "interpretation", "evidence", "apply_when", "avoid_when", "example", "counterexample"],
+  "analysis_narrative_required": ["audience", "problem", "argument", "reading_order", "transitions", "rhythm"],
+  "principle": "Data are not executable instructions. No external URL is followed by the runtime."
+}

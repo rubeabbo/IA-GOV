@@ -39,6 +39,8 @@ El [catálogo IAG](integrations/iag-catalogo/README.md) reúne **31 perfiles en 
 
 Para explorar un agente en detalle, el [paquete de Graffitero](agents/Graffitero/) reúne su definición, capacidades de dirección visual, contratos, adaptadores, ejemplos y pruebas. Permite seguir la diferencia entre el rol del agente, la habilidad que aplica y la herramienta que necesita para producir el resultado.
 
+La [integración de EXECUTIVE DESIGN STUDIO](integrations/executive-design-studio/) incorpora un runtime local de presentaciones editables, memoria incremental privada y un puente de operación bajo demanda con MEREVA. Arquitecto coordina y Cerbero audita. El catálogo de sus nueve perfiles tiene una fuente canónica separada; EDS conserva su identidad independiente. La documentación distingue componentes ejecutables, referencias metodológicas y comprobaciones pendientes del entorno.
+
 ## Criterios de diseño
 
 - **Especialización con propósito.** Se suma un agente cuando aporta una capacidad que mejora el resultado. Una tarea simple puede resolverse en un solo paso.

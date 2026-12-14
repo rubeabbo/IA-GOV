@@ -1,0 +1,19 @@
+name: EDS runtime
+on:
+  pull_request:
+    paths: ['integrations/executive-design-studio/**', '.github/workflows/eds-runtime.yml']
+  push:
+    paths: ['integrations/executive-design-studio/**', '.github/workflows/eds-runtime.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r integrations/executive-design-studio/requirements.txt
+      - run: python -m unittest discover -s integrations/executive-design-studio/tests -v
+      - run: python -m unittest discover -s integrations/executive-design-studio/motor-2/tests -v
